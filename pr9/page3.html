@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 2: CSS и тест</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f8ff; color: #111; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+        header { background: #0a2b4e; color: white; padding: 2rem 0; text-align: center; border-radius: 0 0 2rem 2rem; }
+        nav { background: white; padding: 1rem; border-radius: 2rem; margin: 1.5rem 0; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+        nav a { color: #0a2b4e; text-decoration: none; font-weight: 600; padding: 0.5rem 1.2rem; border-radius: 2rem; }
+        nav a:hover { background: #1e90ff; color: white; }
+        .card { background: white; border-radius: 1.5rem; padding: 1.8rem; box-shadow: 0 8px 20px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+        h2 { color: #0a2b4e; border-left: 5px solid #1e90ff; padding-left: 1rem; margin-bottom: 1rem; }
+        .quiz-question { background: #eef5ff; padding: 1rem; border-radius: 1rem; margin-bottom: 1.5rem; }
+        .quiz-option { display: block; margin: 0.5rem 0; cursor: pointer; padding: 0.5rem; border-radius: 0.75rem; background: white; }
+        .btn { background: #1e90ff; color: white; border: none; padding: 0.75rem 1.8rem; border-radius: 2rem; cursor: pointer; font-weight: 600; }
+        .result { margin-top: 1rem; padding: 1rem; background: #0a2b4e; color: white; border-radius: 1rem; }
+        footer { text-align: center; padding: 2rem; background: #0a2b4e; color: white; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container"><h1>🧠 Урок 2: CSS стили</h1><div class="sub">Цвета, шрифты, оформление</div></div>
+</header>
+<div class="container">
+    <nav>
+        <a href="index.html">🏠 Главная</a>
+        <a href="page2.html">🎬 Урок 1</a>
+        <a href="page3.html">🧠 Урок 2</a>
+        <a href="page4.html">📚 Ресурсы</a>
+    </nav>
+
+    <div class="card">
+        <h2>🎨 Что такое CSS</h2>
+        <p>CSS отвечает за внешний вид. С помощью него можно менять цвета, шрифты, отступы и расположение элементов.</p>
+        <pre style="background:#eef5ff; padding:1rem; border-radius:1rem;">body {
+    background: #f0f8ff;
+    font-family: 'Inter';
+    color: #111;
+}</pre>
+    </div>
+
+    <div class="card">
+        <h2>📝 Интерактивный тест</h2>
+        <div id="quiz-container">
+            <div class="quiz-question" data-correct="0"><p>1️⃣ Что делает CSS?</p>
+                <label class="quiz-option"><input type="radio" name="q1" value="0"> Стилизует страницу</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="1"> Добавляет видео</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="2"> Создаёт базы данных</label>
+            </div>
+            <div class="quiz-question" data-correct="1"><p>2️⃣ Какой тег подключает CSS?</p>
+                <label class="quiz-option"><input type="radio" name="q2" value="0"> &lt;style&gt;</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="1"> &lt;link&gt;</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="2"> &lt;css&gt;</label>
+            </div>
+            <div class="quiz-question" data-correct="2"><p>3️⃣ Как задать синий цвет текста?</p>
+                <label class="quiz-option"><input type="radio" name="q3" value="0"> background: blue</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="1"> text-blue</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="2"> color: blue</label>
+            </div>
+            <button class="btn" id="submitQuiz">Проверить ответы</button>
+            <div id="quizResult" class="result" style="display: none;"></div>
+        </div>
+    </div>
+</div>
+<footer><p>Урок 2 • Тест с автопроверкой (интерактивный элемент 2/2)</p></footer>
+
+<script>
+    document.getElementById('submitQuiz').addEventListener('click', function() {
+        const questions = document.querySelectorAll('.quiz-question');
+        let score = 0;
+        let results = [];
+        questions.forEach((q, idx) => {
+            const correct = q.getAttribute('data-correct');
+            const selected = q.querySelector('input:checked');
+            const isCorrect = selected && selected.value === correct;
+            if(isCorrect) score++;
+            let user = selected ? selected.closest('label').innerText.trim() : "не выбран";
+            let correctText = q.querySelector(`input[value="${correct}"]`).closest('label').innerText.trim();
+            results.push(`<div><strong>${q.querySelector('p').innerText}</strong><br>✅ Ваш ответ: ${user}<br>📌 Правильный: ${correctText}</div><hr>`);
+        });
+        const resultDiv = document.getElementById('quizResult');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `<strong>Результат: ${score} из 3</strong><br><br>${results.join('')}${score===3?'🎉 Отлично!':'📖 Повторите тему'}`;
+    });
+</script>
+</body>
+</html>
